@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Shared common database for all portal users (Aishti, Boss, Members)
+    // Allows instant real-time synchronization of tasks, projects, BUs, rates, settings, and users
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

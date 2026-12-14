@@ -1,0 +1,477 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and active status",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the user",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address",
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "description": "Role in the portal",
+          "enum": ["admin", "member"]
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether user is active"
+        }
+      },
+      "required": ["name", "email", "role", "active"]
+    },
+    "BusinessUnit": {
+      "title": "BusinessUnit",
+      "description": "Business Unit entity",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the BU",
+          "maxLength": 100
+        },
+        "code": {
+          "type": "string",
+          "description": "Code of the BU",
+          "maxLength": 20
+        },
+        "color": {
+          "type": "string",
+          "description": "Hex color code for tags and calendar",
+          "maxLength": 20
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Active status"
+        }
+      },
+      "required": ["name", "code", "active"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Project under a Business Unit",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the project",
+          "maxLength": 150
+        },
+        "shortName": {
+          "type": "string",
+          "description": "Optional short name used for code generation",
+          "maxLength": 30
+        },
+        "code": {
+          "type": "string",
+          "description": "Unique project code",
+          "maxLength": 30
+        },
+        "buId": {
+          "type": "string",
+          "description": "ID of parent BU",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "description": "Project lifecycle status",
+          "enum": ["Not Started", "In Progress", "On Hold", "Completed", "Cancelled"]
+        },
+        "percentComplete": {
+          "type": "number",
+          "description": "Completion percentage 0 to 100"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date in YYYY-MM-DD",
+          "maxLength": 10
+        },
+        "targetEndDate": {
+          "type": "string",
+          "description": "Target end date in YYYY-MM-DD",
+          "maxLength": 10
+        },
+        "actualEndDate": {
+          "type": "string",
+          "description": "Actual end date in YYYY-MM-DD",
+          "maxLength": 10
+        },
+        "budgetHours": {
+          "type": "number",
+          "description": "Optional budget hours for project"
+        },
+        "ownerUserId": {
+          "type": "string",
+          "description": "User ID of project owner",
+          "maxLength": 128
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Active status"
+        }
+      },
+      "required": ["name", "code", "buId", "status", "percentComplete", "startDate", "active"]
+    },
+    "Rate": {
+      "title": "Rate",
+      "description": "Hourly rate configuration with effective dates",
+      "type": "object",
+      "properties": {
+        "amountPerHour": {
+          "type": "number",
+          "description": "Rate amount in BDT per hour"
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "description": "Effective start date in YYYY-MM-DD",
+          "maxLength": 10
+        },
+        "scope": {
+          "type": "string",
+          "description": "default or projectId",
+          "maxLength": 128
+        }
+      },
+      "required": ["amountPerHour", "effectiveFrom", "scope"]
+    },
+    "Holiday": {
+      "title": "Holiday",
+      "description": "Official company holiday",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "Date in YYYY-MM-DD",
+          "maxLength": 10
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of holiday",
+          "maxLength": 100
+        }
+      },
+      "required": ["date", "name"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Timesheet entry logged by team member",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "ID of user who owns the task",
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "description": "Task date in YYYY-MM-DD",
+          "maxLength": 10
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Start time HH:mm",
+          "maxLength": 10
+        },
+        "endTime": {
+          "type": "string",
+          "description": "End time HH:mm",
+          "maxLength": 10
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Duration in minutes"
+        },
+        "title": {
+          "type": "string",
+          "description": "Brief task title",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed task description",
+          "maxLength": 2000
+        },
+        "buId": {
+          "type": "string",
+          "description": "Business unit ID",
+          "maxLength": 128
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Optional project ID",
+          "maxLength": 128
+        },
+        "billable": {
+          "type": "boolean",
+          "description": "Whether task is billable"
+        },
+        "billableChangedByAdmin": {
+          "type": "boolean",
+          "description": "Flag set if an admin changed the billable status"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last update timestamp",
+          "maxLength": 40
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User ID of modifier",
+          "maxLength": 128
+        }
+      },
+      "required": ["userId", "date", "durationMinutes", "title", "buId", "billable"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Change tracking record",
+      "type": "object",
+      "properties": {
+        "entity": {
+          "type": "string",
+          "description": "Entity type",
+          "enum": ["task", "project", "user", "rate", "bu", "holiday"]
+        },
+        "entityId": {
+          "type": "string",
+          "description": "Target entity ID",
+          "maxLength": 128
+        },
+        "field": {
+          "type": "string",
+          "description": "Field that was modified",
+          "maxLength": 50
+        },
+        "oldValue": {
+          "type": "string",
+          "description": "Previous value serialized",
+          "maxLength": 500
+        },
+        "newValue": {
+          "type": "string",
+          "description": "New value serialized",
+          "maxLength": 500
+        },
+        "changedBy": {
+          "type": "string",
+          "description": "User ID or email of modifier",
+          "maxLength": 128
+        },
+        "changedAt": {
+          "type": "string",
+          "description": "Timestamp of modification",
+          "maxLength": 40
+        }
+      },
+      "required": ["entity", "entityId", "field", "changedBy", "changedAt"]
+    },
+    "ActiveTimer": {
+      "title": "ActiveTimer",
+      "description": "Running backend-persisted live task timer (up to 3 parallel per user)",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional notes",
+          "maxLength": 2000
+        },
+        "buId": {
+          "type": "string",
+          "description": "Business Unit ID",
+          "maxLength": 128
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Optional Project ID",
+          "maxLength": 128
+        },
+        "billable": {
+          "type": "boolean",
+          "description": "Whether resulting task is billable"
+        },
+        "startedAtMs": {
+          "type": "number",
+          "description": "Unix epoch ms when timer started"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Asia/Dhaka YYYY-MM-DD start date",
+          "maxLength": 10
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Asia/Dhaka HH:mm start time",
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp",
+          "maxLength": 40
+        }
+      },
+      "required": ["userId", "title", "buId", "billable", "startedAtMs", "startDate", "startTime"]
+    },
+    "TaskTemplate": {
+      "title": "TaskTemplate",
+      "description": "Reusable saved task template storing description, BU, project, and default duration for 1-click insertion",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Display label for the template",
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title to pre-fill",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Task description/notes to pre-fill",
+          "maxLength": 2000
+        },
+        "buId": {
+          "type": "string",
+          "description": "Business Unit ID",
+          "maxLength": 128
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Optional Project ID",
+          "maxLength": 128
+        },
+        "defaultDurationMinutes": {
+          "type": "number",
+          "description": "Default duration in minutes"
+        },
+        "billable": {
+          "type": "boolean",
+          "description": "Whether logged tasks from this template are billable"
+        },
+        "usageCount": {
+          "type": "number",
+          "description": "Number of times this template has been inserted"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp when created",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp when updated",
+          "maxLength": 40
+        }
+      },
+      "required": ["userId", "name", "title", "buId", "billable", "createdAt", "updatedAt"]
+    },
+    "PortalSetting": {
+      "title": "PortalSetting",
+      "description": "Shared workspace configuration documents such as workSchedule and currency exchangeRate",
+      "type": "object",
+      "properties": {
+        "currencyMode": {
+          "type": "string",
+          "description": "Default currency display mode (BDT or USD)",
+          "maxLength": 10
+        },
+        "exchangeRate": {
+          "type": "number",
+          "description": "BDT per 1 USD exchange rate"
+        },
+        "startDayIndex": {
+          "type": "number",
+          "description": "First day of the work week (0-6)"
+        },
+        "defaultFullDayHours": {
+          "type": "number",
+          "description": "Expected hours for a full working day"
+        },
+        "defaultHalfDayHours": {
+          "type": "number",
+          "description": "Expected hours for a half working day"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated timestamp",
+          "maxLength": 40
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated the setting",
+          "maxLength": 128
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection"
+    },
+    "/businessUnits/{buId}": {
+      "schema": "BusinessUnit",
+      "description": "Business units collection"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Projects collection"
+    },
+    "/rates/{rateId}": {
+      "schema": "Rate",
+      "description": "Rates collection (admin only)"
+    },
+    "/holidays/{holidayId}": {
+      "schema": "Holiday",
+      "description": "Holidays list"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks timesheet entries"
+    },
+    "/auditLog/{logId}": {
+      "schema": "AuditLog",
+      "description": "Audit trail log (admin only)"
+    },
+    "/activeTimers/{timerId}": {
+      "schema": "ActiveTimer",
+      "description": "Active live running task timers persisted across devices/reloads"
+    },
+    "/taskTemplates/{templateId}": {
+      "schema": "TaskTemplate",
+      "description": "User-saved reusable task templates for 1-click logging"
+    },
+    "/settings/{settingId}": {
+      "schema": "PortalSetting",
+      "description": "Shared portal settings (currency exchange rate and work schedule)"
+    }
+  }
+}

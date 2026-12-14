@@ -1,0 +1,8 @@
+{
+  "name": "Team Timesheet & Project Portal",
+  "description": "Timesheet and project-tracking portal for teams to record daily tasks and hours, view calendars, track project status, manage BUs, review billables, and generate financial reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
